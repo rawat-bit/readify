@@ -4,8 +4,10 @@ import { fetchBookById } from '../services/bookService.js'
 import { formatCurrency } from '../utils/formatCurrency.js'
 import BookCover from '../components/books/BookCover.jsx'
 import StockStatus from '../components/books/StockStatus.jsx'
+import AddToCartPanel from '../components/books/AddToCartPanel.jsx'
 import EmptyState from '../components/common/EmptyState.jsx'
 import Loader from '../components/common/Loader.jsx'
+
 
 export default function BookDetails() {
   const { id } = useParams()
@@ -88,6 +90,7 @@ export default function BookDetails() {
           <p className="mt-4 text-3xl font-bold text-slate-900">
             {formatCurrency(book.price)}
           </p>
+                    <AddToCartPanel book={book} />
 
           <dl className="mt-6 grid grid-cols-[6rem_1fr] gap-y-2 text-sm">
             <dt className="text-slate-500">Category</dt>

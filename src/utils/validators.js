@@ -38,3 +38,67 @@ export function validateFullName(fullName) {
   }
   return ''
 }
+
+export function validatePhone(phone) {
+  const value = phone.trim()
+  if (!value) return 'Mobile number is required.'
+  if (!/^[6-9][0-9]{9}$/.test(value)) return 'Enter a valid 10-digit mobile number.'
+  return ''
+}
+
+export function validatePincode(pincode) {
+  const value = pincode.trim()
+  if (!value) return 'PIN code is required.'
+  if (!/^[1-9][0-9]{5}$/.test(value)) return 'Enter a valid 6-digit PIN code.'
+  return ''
+}
+
+export function validateAddressLine(value) {
+  const text = value.trim()
+  if (!text) return 'Address is required.'
+  if (text.length < 5 || text.length > 150) return 'Address must be 5-150 characters.'
+  return ''
+}
+
+export function validateCityOrState(value, label) {
+  const text = value.trim()
+  if (!text) return `${label} is required.`
+  if (text.length < 2 || text.length > 60) return `${label} must be 2-60 characters.`
+  return ''
+}
+export function validateBookTitle(value) {
+  const text = value.trim()
+  if (!text) return 'Title is required.'
+  if (text.length > 200) return 'Title is too long.'
+  return ''
+}
+
+export function validateBookAuthor(value) {
+  const text = value.trim()
+  if (!text) return 'Author is required.'
+  if (text.length > 150) return 'Author is too long.'
+  return ''
+}
+
+export function validatePrice(value) {
+  if (value === '' || value === null) return 'Price is required.'
+  const number = Number(value)
+  if (!Number.isFinite(number) || number < 0) return 'Price must be 0 or more.'
+  return ''
+}
+
+export function validateStock(value) {
+  if (value === '' || value === null) return 'Stock is required.'
+  const number = Number(value)
+  if (!Number.isInteger(number) || number < 0) return 'Stock must be a whole number, 0 or more.'
+  return ''
+}
+
+export function validateIsbn(value) {
+  const text = value.trim()
+  if (!text) return '' // optional field
+  if (!/^([0-9]{10}|[0-9]{9}X|[0-9]{13})$/.test(text)) {
+    return 'ISBN must be 10 or 13 digits (or 9 digits + X).'
+  }
+  return ''
+}

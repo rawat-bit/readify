@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link, NavLink, useNavigate } from 'react-router-dom'
 import { useAuth } from '../../hooks/useAuth.js'
+import { useCart } from '../../hooks/useCart.js'
 import { booksSearchPath } from '../../utils/bookFilters.js'
 import SearchBar from '../books/SearchBar.jsx'
 
@@ -15,7 +16,7 @@ const links = [
 const linkClass = ({ isActive }) =>
   isActive ? 'text-blue-400' : 'text-slate-200 hover:text-white'
 
-function NavItems({ user, loading, onLogout, onNavigate }) {
+function NavItems({ user, loading, cartCount, onLogout, onNavigate }) {
   return (
     <>
       {links.map((link) => (
@@ -27,6 +28,17 @@ function NavItems({ user, loading, onLogout, onNavigate }) {
             onClick={onNavigate}
           >
             {link.label}
+            {link.to === '/cart' && cartCount > 0 && (
+              <>
+                <span
+                  aria-hidden="true"
+                  className="ml-1 rounded-full bg-blue-600 px-1.5 py-0.5 text-xs text-white"
+                >
+                  {cartCount}
+                </span>
+                <span className="sr-only"> ({cartCount} items)</span>
+              </>
+            )}
           </NavLink>
         </li>
       ))}
@@ -63,6 +75,7 @@ function NavItems({ user, loading, onLogout, onNavigate }) {
 
 export default function Navbar() {
   const { user, loading, logout } = useAuth()
+  const { itemCount } = useCart()
   const navigate = useNavigate()
   const [menuOpen, setMenuOpen] = useState(false)
 
@@ -94,7 +107,12 @@ export default function Navbar() {
         </Link>
 
         <ul className="hidden items-center gap-5 text-sm md:flex">
-          <NavItems user={user} loading={loading} onLogout={handleLogout} />
+          <NavItems
+            user={user}
+            loading={loading}
+            cartCount={itemCount}
+            onLogout={handleLogout}
+          />
         </ul>
 
         <SearchBar
@@ -135,6 +153,7 @@ export default function Navbar() {
             <NavItems
               user={user}
               loading={loading}
+              cartCount={itemCount}
               onLogout={handleLogout}
               onNavigate={closeMenu}
             />

@@ -2,18 +2,14 @@ import { Link } from 'react-router-dom'
 import { formatCurrency } from '../../utils/formatCurrency.js'
 import BookCover from './BookCover.jsx'
 import StockStatus from './StockStatus.jsx'
+import BookActions from './BookActions.jsx'
 
 export default function BookCard({ book }) {
   const detailsPath = `/books/${book.id}`
 
   return (
     <article className="flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition hover:shadow-md">
-      <Link
-        to={detailsPath}
-        tabIndex={-1}
-        aria-hidden="true"
-        className="block"
-      >
+      <Link to={detailsPath} tabIndex={-1} aria-hidden="true" className="block">
         <BookCover book={book} />
       </Link>
 
@@ -30,7 +26,10 @@ export default function BookCard({ book }) {
 
         <div className="mt-1 flex items-center justify-between text-sm">
           {book.rating !== null ? (
-            <span aria-label={`Rated ${Number(book.rating).toFixed(1)} out of 5`} className="text-amber-600">
+            <span
+              aria-label={`Rated ${Number(book.rating).toFixed(1)} out of 5`}
+              className="text-amber-600"
+            >
               ★ {Number(book.rating).toFixed(1)}
             </span>
           ) : (
@@ -42,6 +41,8 @@ export default function BookCard({ book }) {
         <p className="mt-auto pt-2 text-lg font-bold text-slate-900">
           {formatCurrency(book.price)}
         </p>
+
+        <BookActions book={book} />
       </div>
     </article>
   )

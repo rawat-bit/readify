@@ -1,5 +1,6 @@
 import { Routes, Route } from 'react-router-dom'
 import MainLayout from './layouts/MainLayout.jsx'
+import AdminLayout from './layouts/AdminLayout.jsx'
 import ProtectedRoute from './components/auth/ProtectedRoute.jsx'
 import Home from './pages/Home.jsx'
 import Books from './pages/Books.jsx'
@@ -16,12 +17,15 @@ import ForgotPassword from './pages/ForgotPassword.jsx'
 import ResetPassword from './pages/ResetPassword.jsx'
 import NotFound from './pages/NotFound.jsx'
 import AdminDashboard from './pages/admin/Dashboard.jsx'
+import AdminBooks from './pages/admin/Books.jsx'
+import AddBook from './pages/admin/AddBook.jsx'
+import EditBook from './pages/admin/EditBook.jsx'
+import AdminOrders from './pages/admin/Orders.jsx'
 
 export default function App() {
   return (
     <Routes>
       <Route element={<MainLayout />}>
-        {/* Public pages */}
         <Route path="/" element={<Home />} />
         <Route path="/books" element={<Books />} />
         <Route path="/books/:id" element={<BookDetails />} />
@@ -31,7 +35,6 @@ export default function App() {
         <Route path="/forgot-password" element={<ForgotPassword />} />
         <Route path="/reset-password" element={<ResetPassword />} />
 
-        {/* Sirf logged-in users */}
         <Route element={<ProtectedRoute />}>
           <Route path="/cart" element={<Cart />} />
           <Route path="/wishlist" element={<Wishlist />} />
@@ -40,9 +43,14 @@ export default function App() {
           <Route path="/profile" element={<Profile />} />
         </Route>
 
-        {/* Sirf admin (baaki admin routes Phase 8 mein) */}
         <Route element={<ProtectedRoute requireAdmin />}>
-          <Route path="/admin" element={<AdminDashboard />} />
+          <Route path="/admin" element={<AdminLayout />}>
+            <Route index element={<AdminDashboard />} />
+            <Route path="books" element={<AdminBooks />} />
+            <Route path="books/add" element={<AddBook />} />
+            <Route path="books/edit/:id" element={<EditBook />} />
+            <Route path="orders" element={<AdminOrders />} />
+          </Route>
         </Route>
 
         <Route path="*" element={<NotFound />} />

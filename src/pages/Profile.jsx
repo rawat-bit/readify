@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../hooks/useAuth.js'
 import { updateMyProfile } from '../services/profileService.js'
 import { validateFullName, validateUsername } from '../utils/validators.js'
@@ -112,6 +112,11 @@ export default function Profile() {
           </Button>
         </div>
       </form>
+            <p className="mt-8 text-sm">
+        <Link to="/orders" className="text-blue-600 underline">
+          View my order history
+        </Link>
+      </p>
     </div>
   )
 }
