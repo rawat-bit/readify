@@ -40,6 +40,7 @@ function Section({ title, linkTo, linkLabel, children }) {
 }
 
 export default function Home() {
+  
   const { user, loading: authLoading } = useAuth()
   const navigate = useNavigate()
   const [state, setState] = useState({
