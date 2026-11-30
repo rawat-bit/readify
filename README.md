@@ -31,5 +31,4 @@ utils/ validators, formatters, filters
 supabase/ SQL migration files (run in order in the Supabase SQL Editor)
 
 
-e validate hote hain, sirf file extension se nahi.
 - Payments abhi implement nahi hain; order structure Razorpay/Stripe ke liye ready hai.
